@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Sua Praia</title>
+<meta name="claude:search" content="Catálogo online da loja Sua Praia, com camisas de viscose e sungas lisas e com textura. Cada peça mostra foto, cor, preço e os tamanhos P, M e G disponíveis, com um botão para pedir pelo WhatsApp. Visual de praia em azul-céu, cards brancos e coqueiros, pensado para abrir no celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Libre+Caslon+Text:wght@400&display=swap">
+<style>
+/* VOICE: ensolarada, próxima, de quem atende pelo direct.
+   IDEA: a vitrine de uma barraca de praia, cada peça num card branco pendurado sob o céu.
+   PICTURE: céu com coqueiros e o logo no topo; as fotos das peças são o resto da página.
+   COLOUR and TYPE: céu #75D5FD, marinho #2F3461, branco; Barlow Semi Condensed nos rótulos, Libre Caslon no texto.
+   LAYOUT: coluna única no celular, grade de 2 a 4 cards, botão de WhatsApp fixo embaixo. */
+:root{color-scheme:light dark;--sky:light-dark(#75D5FD,#0E2A45);--ink:light-dark(#0A0A12,#EEF6FB);--sub:light-dark(#1B3A6F,#B9D9F0);--navy:#2F3461;--card:light-dark(#FFFFFF,#16334F);--chip:light-dark(#E3F6FE,#22476A);--chipink:light-dark(#2F3461,#E3F6FE);--off:light-dark(#F1F3F7,#1B3550);--offink:light-dark(#5C6385,#8FA3BC)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 "Libre Caslon Text",Georgia,serif;overflow-x:clip;padding-bottom:96px}
+.lbl{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(78vh,620px);display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .in{position:relative;display:grid;justify-items:center;gap:18px;padding:40px 16px}
+.logo{width:clamp(150px,34vw,220px);border-radius:50%;box-shadow:0 10px 30px rgba(11,40,70,.25)}
+.tcard{background:#fff;color:#0A0A12;border-radius:32px;padding:14px 32px}
+.tcard small{display:block;color:#0B7285;letter-spacing:.2em;font-size:15px}
+.tcard h1{margin:0;font-size:clamp(34px,7vw,52px);line-height:1.05}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pill{background:var(--navy);color:#fff;border-radius:999px;padding:8px 20px;font-size:18px;text-decoration:none}
+.hero p{margin:0;color:#1B3A6F;font-size:18px;max-width:30ch;background:rgba(255,255,255,.88);border-radius:16px;padding:8px 16px}
+</style>
+<header class="hero">
+<img src="img/fundo.jpg" alt="">
+<div class="in">
+<img class="logo" src="img/logo.jpg" alt="Logo Sua Praia">
+<div class="tcard lbl"><small>Catálogo</small><h1>Coleção Verão</h1></div>
+<nav class="pills lbl" aria-label="Categorias"><a class="pill" href="#camisas">Camisas viscose</a><a class="pill" href="#sungas-lisas">Sungas lisas</a><a class="pill" href="#sungas-textura">Sungas com textura</a></nav>
+<p>Escolha a sua e chame a gente no WhatsApp para garantir.</p>
+</div>
+</header>
+
+<style>
+.sec{padding:36px 0 8px}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.head h2{margin:0;font-weight:400;font-size:clamp(28px,5vw,38px);line-height:1.1}
+.price{background:var(--navy);color:#fff;border-radius:999px;padding:6px 20px;font-size:24px;white-space:nowrap}
+.desc{margin:0 0 6px;color:var(--sub);max-width:62ch}
+.note{margin:0 0 18px;color:var(--sub);font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.card{background:var(--card);border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--chip)}
+.grid.sm .card img{aspect-ratio:1/1}
+.card h3{margin:0;text-align:center;font-size:19px;line-height:1.2;color:var(--chipink)}
+.card p{margin:0;font-size:14px;color:var(--sub)}
+.sizes{display:flex;justify-content:center;gap:6px}
+.sz{position:relative;width:40px;height:32px;border-radius:999px;background:var(--chip);color:var(--chipink);display:grid;place-items:center;font-size:18px}
+.sz.off{background:var(--off);color:var(--offink)}
+.sz.off svg{position:absolute;inset:0;width:100%;height:100%}
+.want{display:block;text-align:center;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:11px 8px;font-size:17px;min-height:44px}
+.want:focus-visible,.pill:focus-visible,.wa:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.card.out .want{background:var(--off);color:var(--offink);pointer-events:none}
+</style>
+<main class="wrap">
+<section class="sec" id="camisas">
+<div class="head"><h2>Camisa viscose</h2><span class="price lbl">R$ 45,00</span></div>
+<p class="desc">Tecido leve e fresco, com caimento solto para os dias de calor.</p>
+<p class="note">Tamanhos disponíveis embaixo de cada modelo. Riscado com X = esgotado.</p>
+<div class="grid" id="g-camisas"></div>
+</section>
+
+<section class="sec" id="tamanhos">
+<style>
+.tab{background:var(--card);border-radius:22px;padding:8px 20px;max-width:480px}
+.tab table{width:100%;border-collapse:collapse}
+.tab th{text-align:left;color:var(--sub);font-family:"Barlow Semi Condensed",sans-serif;font-size:15px;padding:10px 0}
+.tab td{padding:12px 0;border-top:1px solid var(--chip);font-size:18px}
+.tab td:first-child{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:26px;color:var(--chipink)}
+.tab td:last-child,.tab th:last-child{text-align:right}
+</style>
+<div class="head"><h2>Tabela de tamanhos das sungas</h2></div>
+<div class="tab"><table><thead><tr><th>TAMANHO</th><th>NUMERAÇÃO</th></tr></thead><tbody>
+<tr><td>P</td><td>36 ao 40</td></tr><tr><td>M</td><td>40 ao 42</td></tr><tr><td>G</td><td>44 ao 46</td></tr></tbody></table></div>
+<p class="note" style="margin-top:12px">Se ficar na dúvida entre dois tamanhos, me fala sua numeração que te ajudo a escolher.</p>
+</section>
+
+<section class="sec" id="sungas-lisas">
+<div class="head"><h2>Sunga lisa</h2><span class="price lbl">R$ 32,00</span></div>
+<p class="desc">O clássico que nunca falha: 15 cores, do branco ao azul marinho. Escolha a cor do seu verão.</p>
+<p class="note">Tamanhos disponíveis embaixo de cada cor. Riscado com X = esgotado.</p>
+<div class="grid sm" id="g-lisas"></div>
+</section>
+
+<section class="sec" id="sungas-textura">
+<div class="head"><h2>Sunga com textura</h2><span class="price lbl">R$ 32,00</span></div>
+<p class="desc">Tecido texturizado, que dá um toque diferente ao modelo clássico. 5 cores, dos tons terrosos ao branco.</p>
+<p class="note">Tamanhos disponíveis embaixo de cada cor. Riscado com X = esgotado.</p>
+<div class="grid sm" id="g-textura"></div>
+</section>
+
+<section class="sec" id="comprar">
+<style>
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;max-width:560px}
+.steps li{background:var(--card);border-radius:18px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.steps b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Barlow Semi Condensed",sans-serif}
+.contact{margin:18px 0 0;color:var(--sub)}
+footer{text-align:center;padding:36px 0 8px;color:var(--sub);font-size:20px}
+</style>
+<div class="head"><h2>Como comprar</h2></div>
+<ol class="steps">
+<li><b>1</b>Escolha o modelo, a cor e o tamanho.</li>
+<li><b>2</b>Toque em “Quero esta” ou chame a gente no WhatsApp.</li>
+<li><b>3</b>Combine o pagamento e a entrega.</li>
+</ol>
+<p class="contact lbl">Instagram <a href="https://instagram.com/suapraia_shorts" style="color:inherit">@suapraia_shorts</a> · WhatsApp (85) 99698-0769</p>
+<footer>Sua Praia 🌴</footer>
+</section>
+</main>
+
+<style>
+.wa{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#1F9D55;color:#fff;text-decoration:none;border-radius:999px;padding:14px 26px;font-size:20px;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap}
+.wa svg{width:24px;height:24px}
+</style>
+<a class="wa lbl" id="wa" href="https://wa.me/5585996980769"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Pedir no WhatsApp</a>
+
+<script>
+{
+const WA='5585996980769';
+const camisas=[
+['Preta com folhagens coloridas','camisa-1','PMG','Folhagens em verde, laranja e amarelo sobre o preto.'],
+['Branca com folhagens pretas','camisa-2','PMG','Leve e fresquinha, vai da praia ao rolê.'],
+['Bege com coqueiros pretos','camisa-3','PMG','Estampa de coqueiros: a cara do verão.'],
+['Preta com folhagens brancas','camisa-4','PMG','Estampa marcante, para usar de dia ou à noite.']];
+const lisas=[
+['Branca','lisa-branca','P'],['Preta','lisa-preta','PMG'],['Vermelha','lisa-vermelha','PMG'],['Vinho','textura-vinho','PMG'],['Pink','lisa-pink','P'],
+['Laranja','lisa-laranja','PMG'],['Verde militar','lisa-verde-militar','PG'],['Verde petróleo','lisa-verde-petroleo','PMG'],['Verde água','lisa-verde-agua','PG'],['Verde bebê','lisa-verde-bebe','G'],
+['Azul bebê','lisa-azul-bebe','G'],['Azul claro','lisa-azul-claro','PMG'],['Azul turquesa','lisa-azul-turquesa','PMG'],['Azul royal','lisa-azul-royal','PG'],['Azul marinho','lisa-azul-marinho','PMG']];
+const textura=[['Marrom','textura-marrom','P'],['Terracota','textura-terracota','PMG'],['Rosê','textura-rose','PMG'],['Branca','textura-branca','PM'],['Off white','textura-offwhite','P']];
+const X='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M12 7l16 18M28 7L12 25" stroke="#C0392B" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const sizes=s=>'<div class="sizes lbl">'+['P','M','G'].map(t=>s.includes(t)?`<span class="sz">${t}</span>`:`<span class="sz off" aria-label="${t} esgotado">${t}${X}</span>`).join('')+'</div>';
+const link=msg=>`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+const card=(cat,[n,img,s,d],pos)=>{const out=!s;return `<article class="card${out?' out':''}">
+<img src="img/${img}.jpg" alt="${cat} ${n.toLowerCase()}" loading="lazy" style="object-position:50% ${pos}">
+<h3 class="lbl">${n}</h3>${d?`<p>${d}</p>`:''}${sizes(s)}
+<a class="want lbl" href="${link(`Olá! Quero a ${cat} ${n.toLowerCase()}, tamanho: `)}">${out?'Esgotada':'Quero esta'}</a></article>`};
+document.getElementById('g-camisas').innerHTML=camisas.map(c=>card('Camisa viscose',c,'30%')).join('');
+document.getElementById('g-lisas').innerHTML=lisas.map(c=>card('Sunga lisa',c,['Branca','Pink','Verde bebê','Azul bebê'].includes(c[0])?'72%':'60%')).join('');
+document.getElementById('g-textura').innerHTML=textura.map(c=>card('Sunga com textura',c,c[0]==='Rosê'?'72%':'62%')).join('');
+document.getElementById('wa').href=link('Olá! Vi o catálogo da Sua Praia e quero fazer um pedido.');
+}
+</script>
+</body>
+</html>
