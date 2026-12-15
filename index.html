@@ -159,6 +159,9 @@ footer{text-align:center;padding:36px 0 8px;color:var(--sub);font-size:20px}
 .send svg{width:24px;height:24px}
 .links{display:flex;justify-content:space-between;margin-top:12px}
 .links button{border:0;background:none;color:var(--sub);font:15px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:10px 0}
+.err{margin:6px 0 0;color:#C0392B;font-size:15px;min-height:0}
+.sheet input.bad{border-color:#C0392B;box-shadow:0 0 0 1px #C0392B}
+.send.off{background:var(--off);color:var(--offink)}
 .empty{color:var(--sub);padding:20px 0;text-align:center}
 </style>
 <a class="bar wa" id="wa" href="https://wa.me/5585996980769"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Pedir no WhatsApp</a>
@@ -169,7 +172,7 @@ footer{text-align:center;padding:36px 0 8px;color:var(--sub);font-size:20px}
 <div class="shead"><h2>Seu carrinho</h2><button class="x" id="close" type="button" aria-label="Fechar carrinho">×</button></div>
 <div id="items"></div>
 <div class="total"><span>Total</span><b id="total">R$ 0,00</b></div>
-<label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+<label for="nome">Seu nome <span aria-hidden="true">(obrigatório)</span></label><input id="nome" autocomplete="name" required aria-required="true" aria-describedby="nomeerr" placeholder="Como podemos te chamar?"><p class="err" id="nomeerr" role="alert"></p>
 <label for="obs">Observação (opcional)</label><textarea id="obs" rows="2" placeholder="Entrega ou retirada, bairro, horário…"></textarea>
 <a class="send" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar pedido pelo WhatsApp</a>
 <div class="links"><button type="button" id="more">Continuar comprando</button><button type="button" id="clear">Esvaziar carrinho</button></div>
@@ -203,6 +206,7 @@ $('g-lisas').innerHTML=lisas.map(c=>card('Sunga lisa',c,['Branca','Pink','Verde 
 $('g-textura').innerHTML=textura.map(c=>card('Sunga com textura',c,c[0]==='Rosê'?'72%':'62%')).join('');
 
 let cart=[];
+try{const nm=localStorage.getItem('sp-nome');if(nm)document.getElementById('nome').value=nm}catch(e){}
 try{cart=JSON.parse(localStorage.getItem('sp-cart')||'[]').filter(i=>i&&PRICE[i.cat])}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('sp-cart',JSON.stringify(cart))}catch(e){}};
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)};
@@ -229,13 +233,17 @@ function render(){
   <div class="qty"><button type="button" data-x="${x}" data-d="-1" aria-label="Diminuir">−</button><span>${i.q}</span><button type="button" data-x="${x}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join(''):'<p class="empty">Seu carrinho está vazio.</p>';
   $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg())}`;
   $('send').style.display=has?'':'none';
+  $('send').classList.toggle('off',!($('nome').value.trim().length>=2));
 }
 $('items').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;const i=cart[+b.dataset.x];i.q+=+b.dataset.d;if(i.q<1)cart.splice(+b.dataset.x,1);save();render();if(!cart.length)close()});
 const open=()=>{render();$('sheet').classList.add('on');$('shade').classList.add('on');$('sheet').setAttribute('aria-hidden','false');$('close').focus()};
 function close(){$('sheet').classList.remove('on');$('shade').classList.remove('on');$('sheet').setAttribute('aria-hidden','true')}
 $('cartbtn').addEventListener('click',open);$('close').addEventListener('click',close);$('shade').addEventListener('click',close);$('more').addEventListener('click',close);
 $('clear').addEventListener('click',()=>{cart=[];save();render();close()});
-['nome','obs'].forEach(id=>$(id).addEventListener('input',()=>{$('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg())}`}));
+const okName=()=>$('nome').value.trim().length>=2;
+const syncSend=()=>{try{localStorage.setItem('sp-nome',$('nome').value)}catch(e){}$('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg())}`;$('send').classList.toggle('off',!okName());if(okName()){$('nomeerr').textContent='';$('nome').classList.remove('bad')}};
+['nome','obs'].forEach(id=>$(id).addEventListener('input',syncSend));
+$('send').addEventListener('click',e=>{if(!okName()){e.preventDefault();$('nomeerr').textContent='Digite seu nome para enviar o pedido.';$('nome').classList.add('bad');$('nome').focus()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Olá! Vi o catálogo da Sua Praia e quero fazer um pedido.')}`;
 render();
