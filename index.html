@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo Sua Praia</title>
+<meta name="description" content="Catálogo da Sua Praia: camisas de viscose e sungas lisas e com textura. Escolha a cor e o tamanho, monte seu carrinho e peça pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sua Praia">
+<meta property="og:title" content="Sua Praia · Catálogo Coleção Verão">
+<meta property="og:description" content="Camisas de viscose e sungas. Escolha a cor e o tamanho e peça pelo WhatsApp.">
+<meta property="og:url" content="https://suapraia.github.io/">
+<meta property="og:image" content="https://suapraia.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Catálogo Sua Praia, Coleção Verão">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://suapraia.github.io/img/og.jpg">
 <meta name="claude:search" content="Catálogo online da loja Sua Praia, com camisas de viscose e sungas lisas e com textura. Cada peça mostra foto, cor, preço e os tamanhos P, M e G disponíveis, com um botão para pedir pelo WhatsApp. Visual de praia em azul-céu, cards brancos e coqueiros, pensado para abrir no celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Libre+Caslon+Text:wght@400&display=swap">
@@ -170,6 +183,8 @@ footer{text-align:center;padding:36px 0 8px;color:var(--sub);font-size:20px}
 .paysel legend{font-size:15px;color:var(--sub);padding:0;margin-bottom:6px;width:100%}
 .paysel label{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:10px 16px;border-radius:999px;background:var(--chip);color:var(--chipink)!important;font-size:17px!important;cursor:pointer;min-height:44px}
 .paysel input{width:auto!important;margin:0!important;accent-color:#2F3461}
+.card{position:relative}
+.last{position:absolute;left:18px;top:18px;z-index:1;background:#C0392B;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}
 .zoom{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px}
 .zi{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);color:#2F3461;display:grid;place-items:center}
 .zi svg{width:20px;height:20px}
@@ -215,7 +230,7 @@ const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const $=id=>document.getElementById(id);
 const sizes=s=>'<div class="sizes lbl">'+['P','M','G'].map(t=>s.includes(t)?`<button type="button" class="sz" data-s="${t}" aria-pressed="false" aria-label="Tamanho ${t}">${t}</button>`:`<span class="sz off" aria-label="${t} esgotado">${t}${X}</span>`).join('')+'</div>';
 const card=(cat,[n,img,s,d],pos)=>{const out=!s;return `<article class="card${out?' out':''}" data-cat="${cat}" data-n="${n}" data-img="${img}">
-<button type="button" class="zoom" aria-label="Ver foto de ${cat} ${n.toLowerCase()} em tela cheia"><img src="img/${img}.jpg" alt="${cat} ${n.toLowerCase()}" loading="lazy" style="object-position:50% ${pos}"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>
+${s.length===1?'<span class="last lbl">Últimas unidades</span>':''}<button type="button" class="zoom" aria-label="Ver foto de ${cat} ${n.toLowerCase()} em tela cheia"><img src="img/${img}.jpg" alt="${cat} ${n.toLowerCase()}" loading="lazy" style="object-position:50% ${pos}"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>
 <h3 class="lbl">${n}</h3>${d?`<p>${d}</p>`:''}${sizes(s)}
 <p class="pick">${out?'Esgotada':'Escolha o tamanho'}</p>
 <button type="button" class="want" disabled>${out?'Esgotada':'Adicionar ao carrinho'}</button></article>`};
