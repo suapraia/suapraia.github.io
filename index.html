@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo Sua Praia</title>
-<meta name="description" content="Catálogo da Sua Praia: camisas de viscose e sungas lisas e com textura. Escolha a cor e o tamanho, monte seu carrinho e peça pelo WhatsApp.">
+<meta name="description" content="Catálogo da Sua Praia: camisas de viscose, sungas lisas e com textura e boardshorts. Escolha a cor e o tamanho, monte seu carrinho e peça pelo WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sua Praia">
 <meta property="og:title" content="Sua Praia · Catálogo Coleção Verão">
-<meta property="og:description" content="Camisas de viscose e sungas. Escolha a cor e o tamanho e peça pelo WhatsApp.">
+<meta property="og:description" content="Camisas de viscose, sungas e boardshorts. Escolha a cor e o tamanho e peça pelo WhatsApp.">
 <meta property="og:url" content="https://suapraia.github.io/">
 <meta property="og:image" content="https://suapraia.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -55,7 +55,7 @@ img{display:block;max-width:100%}
 <div class="in">
 <img class="logo" src="img/logo.jpg" alt="Logo Sua Praia">
 <div class="tcard lbl"><small>Catálogo</small><h1>Coleção Verão</h1></div>
-<nav class="pills lbl" aria-label="Categorias"><a class="pill" href="#camisas">Camisas viscose</a><a class="pill" href="#sungas-lisas">Sungas lisas</a><a class="pill" href="#sungas-textura">Sungas com textura</a></nav>
+<nav class="pills lbl" aria-label="Categorias"><a class="pill" href="#camisas">Camisas viscose</a><a class="pill" href="#sungas-lisas">Sungas lisas</a><a class="pill" href="#sungas-textura">Sungas com textura</a><a class="pill" href="#boardshort">Boardshorts</a></nav>
 <p>Escolha a sua e chame a gente no WhatsApp para garantir.</p>
 <a class="topwa lbl" href="https://wa.me/5585996980769?text=Ol%C3%A1!%20Vi%20o%20cat%C3%A1logo%20da%20Sua%20Praia%20e%20quero%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Falar no WhatsApp</a>
 </div>
@@ -125,6 +125,41 @@ button.sz.sel{background:var(--navy);color:#fff;box-shadow:0 0 0 2px var(--card)
 <div class="filt" role="group" aria-label="Filtrar sungas por tamanho"><span class="lbl">Filtrar por tamanho</span><button type="button" class="fb on" data-f="" aria-pressed="true">Todos</button><button type="button" class="fb" data-f="P" aria-pressed="false">P</button><button type="button" class="fb" data-f="M" aria-pressed="false">M</button><button type="button" class="fb" data-f="G" aria-pressed="false">G</button></div>
 <div class="grid sm" id="g-textura"></div>
 <p class="none" id="none-g-textura" hidden></p>
+</section>
+
+<section class="sec" id="boardshort">
+<style>
+.bsintro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:18px}
+@media(max-width:700px){.bsintro{grid-template-columns:1fr}}
+.bsvid{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;background:var(--chip);display:block}
+.feat{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.feat li{background:var(--card);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;color:var(--ink)}
+.feat svg{width:22px;height:22px;flex:none;color:var(--navy)}
+.gal{position:relative}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:14px;scrollbar-width:none}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack .zoom{flex:0 0 100%;scroll-snap-align:center}
+.gtrack img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;background:var(--chip)}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#2F3461;font-size:22px;cursor:pointer;display:grid;place-items:center;z-index:1}
+.gnav.p{left:8px}.gnav.n{right:8px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--chip)}
+.dots i.on{background:var(--navy)}
+.bs .sz{width:46px}
+</style>
+<div class="head"><h2>Boardshort</h2><span class="price lbl">R$ 40,00</span></div>
+<p class="desc">Também conhecido como short surf. Ideal para aquele dia de praia e piscina, para o dia a dia e inclusive para o treino.</p>
+<div class="bsintro">
+<video class="bsvid" src="img/bs/boardshort.mp4" poster="img/bs/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do boardshort na praia"></video>
+<ul class="feat">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v6a7 7 0 0 1-14 0z"/><path d="M9 4v4M15 4v4"/></svg>Três bolsos: dois laterais e um traseiro</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M8 9c2 2 6 2 8 0M9 21c0-6 1-9 3-12M15 21c0-6-1-9-3-12"/></svg>Cordão de regulagem</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg>Todo o conforto do elastano</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Tamanhos do 38 ao 46</li>
+</ul>
+</div>
+<p class="note">Deslize as fotos de cada cor. Riscado com X = esgotado.</p>
+<div class="grid bs" id="g-bs"></div>
 </section>
 
 <section class="sec" id="comprar">
@@ -231,7 +266,9 @@ footer{text-align:center;padding:36px 0 8px;color:var(--sub);font-size:20px}
 <script>
 {
 const WA='5585996980769';
-const PRICE={'Camisa viscose':45,'Sunga lisa':32,'Sunga com textura':32};
+const PRICE={'Camisa viscose':45,'Sunga lisa':32,'Sunga com textura':32,'Boardshort':40};
+const BSZ=['38','40','42','44','46'];
+const boards=[['Azul','azul',6,'38,40,42,44,46','Azul com cós cinza.'],['Marinho','marinho',5,'38,40,42,44,46','Marinho com cós verde-água.'],['Verde','verde',4,'38,40,42,44,46','Verde com cós cinza.']];
 const camisas=[
 ['Preta com folhagens coloridas','camisa-1','PMG','Folhagens em verde, laranja e amarelo sobre o preto.'],
 ['Branca com folhagens pretas','camisa-2','PMG','Leve e fresquinha, vai da praia ao rolê.'],
@@ -245,7 +282,7 @@ const textura=[['Marrom','textura-marrom','P'],['Terracota','textura-terracota',
 const X='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M12 7l16 18M28 7L12 25" stroke="#C0392B" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const $=id=>document.getElementById(id);
-const sizes=s=>'<div class="sizes lbl">'+['P','M','G'].map(t=>s.includes(t)?`<button type="button" class="sz" data-s="${t}" aria-pressed="false" aria-label="Tamanho ${t}">${t}</button>`:`<span class="sz off" aria-label="${t} esgotado">${t}${X}</span>`).join('')+'</div>';
+const sizes=(s,L=['P','M','G'])=>'<div class="sizes lbl">'+L.map(t=>s.includes(t)?`<button type="button" class="sz" data-s="${t}" aria-pressed="false" aria-label="Tamanho ${t}">${t}</button>`:`<span class="sz off" aria-label="${t} esgotado">${t}${X}</span>`).join('')+'</div>';
 const card=(cat,[n,img,s,d],pos)=>{const out=!s;return `<article class="card${out?' out':''}" data-av="${s}" data-cat="${cat}" data-n="${n}" data-img="${img}">
 ${s.length===1?'<span class="last lbl">Últimas unidades</span>':''}<button type="button" class="zoom" aria-label="Ver foto de ${cat} ${n.toLowerCase()} em tela cheia"><img src="img/${img}.jpg" alt="${cat} ${n.toLowerCase()}" loading="lazy" style="object-position:50% ${pos}"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>
 <h3 class="lbl">${n}</h3>${d?`<p>${d}</p>`:''}${sizes(s)}
@@ -254,6 +291,16 @@ ${s.length===1?'<span class="last lbl">Últimas unidades</span>':''}<button type
 $('g-camisas').innerHTML=camisas.map(c=>card('Camisa viscose',c,'30%')).join('');
 $('g-lisas').innerHTML=lisas.map(c=>card('Sunga lisa',c,['Branca','Pink','Verde bebê','Azul bebê'].includes(c[0])?'72%':'60%')).join('');
 $('g-textura').innerHTML=textura.map(c=>card('Sunga com textura',c,c[0]==='Rosê'?'72%':'62%')).join('');
+const bsCard=([n,f,k,s,d])=>{const av=s.split(',').filter(Boolean),out=!av.length;const imgs=Array.from({length:k},(_,i)=>`<button type="button" class="zoom" data-full="img/full/bs/${f}-${i+1}.jpg" aria-label="Ver foto ${i+1} do boardshort ${n.toLowerCase()} em tela cheia"><img src="img/bs/${f}-${i+1}.jpg" alt="Boardshort ${n.toLowerCase()}, foto ${i+1}" loading="lazy" style="object-position:50% 55%"></button>`).join('');
+return `<article class="card${out?' out':''}" data-av="${s}" data-cat="Boardshort" data-n="${n}" data-img="bs/${f}-1">${av.length===1?'<span class="last lbl">Últimas unidades</span>':''}
+<div class="gal"><div class="gtrack">${imgs}</div><button type="button" class="gnav p" aria-label="Foto anterior">‹</button><button type="button" class="gnav n" aria-label="Próxima foto">›</button><div class="dots" aria-hidden="true">${Array.from({length:k},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div></div>
+<h3 class="lbl">${n}</h3><p>${d}</p>${sizes(av,BSZ)}
+<p class="pick">${out?'Esgotado':'Escolha o tamanho'}</p>
+<button type="button" class="want" disabled>${out?'Esgotado':'Adicionar ao carrinho'}</button></article>`};
+$('g-bs').innerHTML=boards.map(bsCard).join('');
+document.querySelectorAll('#g-bs .gal').forEach(g=>{const t=g.querySelector('.gtrack'),d=[...g.querySelectorAll('.dots i')];const go=k=>{const w=t.clientWidth;const i=Math.max(0,Math.min(d.length-1,Math.round(t.scrollLeft/w)+k));t.scrollTo({left:i*w,behavior:'smooth'})};
+ g.querySelector('.p').addEventListener('click',()=>go(-1));g.querySelector('.n').addEventListener('click',()=>go(1));
+ t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/t.clientWidth);d.forEach((x,j)=>x.classList.toggle('on',j===i))},{passive:true})});
 
 let cart=[];
 try{const nm=localStorage.getItem('sp-nome');if(nm)document.getElementById('nome').value=nm}catch(e){}
@@ -265,7 +312,7 @@ let lastZoom=null;
 const lbClose=()=>{$('lb').hidden=true;$('lbimg').src='';document.body.style.overflow='';if(lastZoom)lastZoom.focus()};
 $('lbx').addEventListener('click',lbClose);$('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.id==='lbimg')lbClose()});
 document.querySelector('main').addEventListener('click',e=>{
-  const z=e.target.closest('button.zoom');if(z){const c=z.closest('.card');lastZoom=z;$('lbimg').src='img/full/'+c.dataset.img+'.jpg';$('lbimg').alt=c.dataset.cat+' '+c.dataset.n.toLowerCase();$('lbcap').textContent=c.dataset.cat+' · '+c.dataset.n;$('lb').hidden=false;document.body.style.overflow='hidden';$('lbx').focus();return}
+  const z=e.target.closest('button.zoom');if(z){const c=z.closest('.card');lastZoom=z;$('lbimg').src=z.dataset.full||('img/full/'+c.dataset.img+'.jpg');$('lbimg').alt=c.dataset.cat+' '+c.dataset.n.toLowerCase();$('lbcap').textContent=c.dataset.cat+' · '+c.dataset.n;$('lb').hidden=false;document.body.style.overflow='hidden';$('lbx').focus();return}
   const sz=e.target.closest('button.sz'),add=e.target.closest('button.want');
   if(sz){const c=sz.closest('.card');c.querySelectorAll('button.sz').forEach(b=>{b.classList.toggle('sel',b===sz);b.setAttribute('aria-pressed',b===sz)});
     c.dataset.s=sz.dataset.s;c.querySelector('.want').disabled=false;c.querySelector('.pick').textContent='Tamanho '+sz.dataset.s;}
