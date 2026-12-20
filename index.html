@@ -415,7 +415,22 @@ const BST={
 [10,'Marinho com cós cinza-claro','#1a2036','#d0d0d6',89,76.8],
 [11,'Preto com cós bege','#1a191e','#c9b39f',89,82.9],
 [12,'Cinza-claro com cós grafite','#a7a7aa','#4f5560',89,89.0]],esgotados:[]},
-'42':null,'44':null,'46':null};
+'42':{foto:'t42',itens:[
+[1,'Laranja com cós bege','#a8552f','#d6c6b6',81,6.1],
+[2,'Cinza com cós bege','#605f5d','#d7c7ba',81,15.6],
+[3,'Marinho com cós cinza-claro','#1d233d','#c6c4c8',81,23.4],
+[4,'Azul-acinzentado com cós rosê','#394762','#c7b3a8',81,31.0],
+[5,'Azul-petróleo com cós cinza-claro','#375672','#c6c4c8',81,37.2],
+[6,'Preto com cós rosê','#1e1d22','#c7b3a8',81,43.8],
+[7,'Azul-petróleo com cós bege','#3d5b77','#ddd1c5',81,50.8],
+[8,'Verde-água com cós verde-militar','#81a0a5','#454d3f',81,57.7],
+[9,'Verde-sálvia com cós marinho','#b1beaa','#1d2033',81,64.1],
+[10,'Rosê com cós verde-militar','#bc918b','#454d3f',81,69.4],
+[11,'Azul com cós marinho','#6685bb','#1a1f33',81,75.7],
+[12,'Cinza mescla com cós grafite','#979799','#626671',81,82.3],
+[13,'Preto com cós bege','#1a191e','#dccec1',81,87.8],
+[14,'Branco com cós marinho','#efeef3','#1e202d',81,94.2]],esgotados:[]},
+'44':null,'46':null};
 let bsT='38',bsN=null;
 const bsRender=()=>{
   $('bstabs').innerHTML=Object.keys(BST).map(t=>`<button type="button" class="fb${t===bsT?' on':''}" data-t="${t}" aria-pressed="${t===bsT}">${t}</button>`).join('');
