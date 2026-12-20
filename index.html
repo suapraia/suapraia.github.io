@@ -146,6 +146,10 @@ button.sz.sel{background:var(--navy);color:#fff;box-shadow:0 0 0 2px var(--card)
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--chip)}
 .dots i.on{background:var(--navy)}
 .bs .sz{width:46px}
+.ghead{margin:6px 0 10px;font-size:22px;color:var(--chipink)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ggrid .zoom img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;background:var(--chip)}
+.ggrid .zi{width:28px;height:28px;right:6px;bottom:6px}.ggrid .zi svg{width:16px;height:16px}
 </style>
 <div class="head"><h2>Boardshort</h2><span class="price lbl">R$ 40,00</span></div>
 <p class="desc">Também conhecido como short surf. Ideal para aquele dia de praia e piscina, para o dia a dia e inclusive para o treino.</p>
@@ -158,8 +162,8 @@ button.sz.sel{background:var(--navy);color:#fff;box-shadow:0 0 0 2px var(--card)
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Tamanhos do 38 ao 46</li>
 </ul>
 </div>
-<p class="note">Deslize as fotos de cada cor. Riscado com X = esgotado.</p>
-<div class="grid bs" id="g-bs"></div>
+<h3 class="ghead lbl">Fotos</h3>
+<div class="ggrid" id="bsgal"></div>
 </section>
 
 <section class="sec" id="comprar">
@@ -236,6 +240,8 @@ footer{text-align:center;padding:36px 0 8px;color:var(--sub);font-size:20px}
 .lb{position:fixed;inset:0;background:rgba(5,8,15,.94);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 24px;gap:10px}
 .lb[hidden]{display:none}
 .lb img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain;border-radius:8px;touch-action:pinch-zoom}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:30px;cursor:pointer;z-index:1}
+.lbn[hidden]{display:none}.lbp{left:8px}.lbnx{right:8px}
 .lbcap{margin:0;color:#fff;font-size:20px;text-align:center}
 .lbx{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .filt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
@@ -249,7 +255,7 @@ footer{text-align:center;padding:36px 0 8px;color:var(--sub);font-size:20px}
 </style>
 <a class="bar wa" id="wa" href="https://wa.me/5585996980769"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Pedir no WhatsApp</a>
 <button class="bar cartbtn" id="cartbtn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Ver carrinho <span class="n" id="cartn">0</span> <span id="carttot"></span></button>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto em tela cheia" hidden><img id="lbimg" alt=""><p class="lbcap lbl" id="lbcap"></p><button type="button" class="lbx" id="lbx" aria-label="Fechar foto">×</button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto em tela cheia" hidden><img id="lbimg" alt=""><p class="lbcap lbl" id="lbcap"></p><button type="button" class="lbx" id="lbx" aria-label="Fechar foto">×</button><button type="button" class="lbn lbp" id="lbp" aria-label="Foto anterior" hidden>‹</button><button type="button" class="lbn lbnx" id="lbnx" aria-label="Próxima foto" hidden>›</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="shade" id="shade"></div>
 <section class="sheet" id="sheet" aria-label="Carrinho" aria-hidden="true">
@@ -297,10 +303,8 @@ return `<article class="card${out?' out':''}" data-av="${s}" data-cat="Boardshor
 <h3 class="lbl">${n}</h3><p>${d}</p>${sizes(av,BSZ)}
 <p class="pick">${out?'Esgotado':'Escolha o tamanho'}</p>
 <button type="button" class="want" disabled>${out?'Esgotado':'Adicionar ao carrinho'}</button></article>`};
-$('g-bs').innerHTML=boards.map(bsCard).join('');
-document.querySelectorAll('#g-bs .gal').forEach(g=>{const t=g.querySelector('.gtrack'),d=[...g.querySelectorAll('.dots i')];const go=k=>{const w=t.clientWidth;const i=Math.max(0,Math.min(d.length-1,Math.round(t.scrollLeft/w)+k));t.scrollTo({left:i*w,behavior:'smooth'})};
- g.querySelector('.p').addEventListener('click',()=>go(-1));g.querySelector('.n').addEventListener('click',()=>go(1));
- t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/t.clientWidth);d.forEach((x,j)=>x.classList.toggle('on',j===i))},{passive:true})});
+const GAL=[['azul',1],['verde',1],['marinho',1],['azul',2],['verde',2],['marinho',2],['azul',3],['verde',3],['marinho',3],['azul',4],['verde',4],['marinho',4],['azul',5],['marinho',5],['azul',6]];
+$('bsgal').innerHTML=GAL.map(([f,i],x)=>`<button type="button" class="zoom" data-full="img/full/bs/${f}-${i}.jpg" data-cap="Boardshort · foto ${x+1} de ${GAL.length}" aria-label="Ver foto ${x+1} do boardshort em tela cheia"><img src="img/bs/${f}-${i}.jpg" alt="Boardshort, foto ${x+1}" loading="lazy" style="object-position:50% 60%"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>`).join('');
 
 let cart=[];
 try{const nm=localStorage.getItem('sp-nome');if(nm)document.getElementById('nome').value=nm}catch(e){}
@@ -308,10 +312,14 @@ try{cart=JSON.parse(localStorage.getItem('sp-cart')||'[]').filter(i=>i&&PRICE[i.
 const save=()=>{try{localStorage.setItem('sp-cart',JSON.stringify(cart))}catch(e){}};
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)};
 
-let lastZoom=null;
-const lbClose=()=>{$('lb').hidden=true;$('lbimg').src='';document.body.style.overflow='';if(lastZoom)lastZoom.focus()};
-$('lbx').addEventListener('click',lbClose);$('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.id==='lbimg')lbClose()});
+let lastZoom=null,gItems=[],gIdx=0;
+const showG=()=>{const z=gItems[gIdx];$('lbimg').src=z.dataset.full;$('lbimg').alt='Boardshort, foto '+(gIdx+1);$('lbcap').textContent=z.dataset.cap;$('lbp').hidden=$('lbnx').hidden=false};
+const stepG=d=>{if(!gItems.length)return;gIdx=(gIdx+d+gItems.length)%gItems.length;showG()};
+const lbClose=()=>{gItems=[];$('lbp').hidden=$('lbnx').hidden=true;$('lb').hidden=true;$('lbimg').src='';document.body.style.overflow='';if(lastZoom)lastZoom.focus()};
+$('lbx').addEventListener('click',lbClose);$('lbp').addEventListener('click',e=>{e.stopPropagation();stepG(-1)});$('lbnx').addEventListener('click',e=>{e.stopPropagation();stepG(1)});
+let tx=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(tx===null||!gItems.length)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)stepG(dx<0?1:-1)});$('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.id==='lbimg')lbClose()});
 document.querySelector('main').addEventListener('click',e=>{
+  const gz=e.target.closest('#bsgal button.zoom');if(gz){gItems=[...$('bsgal').querySelectorAll('button.zoom')];gIdx=gItems.indexOf(gz);lastZoom=gz;showG();$('lb').hidden=false;document.body.style.overflow='hidden';$('lbx').focus();return}
   const z=e.target.closest('button.zoom');if(z){const c=z.closest('.card');lastZoom=z;$('lbimg').src=z.dataset.full||('img/full/'+c.dataset.img+'.jpg');$('lbimg').alt=c.dataset.cat+' '+c.dataset.n.toLowerCase();$('lbcap').textContent=c.dataset.cat+' · '+c.dataset.n;$('lb').hidden=false;document.body.style.overflow='hidden';$('lbx').focus();return}
   const sz=e.target.closest('button.sz'),add=e.target.closest('button.want');
   if(sz){const c=sz.closest('.card');c.querySelectorAll('button.sz').forEach(b=>{b.classList.toggle('sel',b===sz);b.setAttribute('aria-pressed',b===sz)});
@@ -346,7 +354,7 @@ const syncSend=()=>{try{localStorage.setItem('sp-nome',$('nome').value)}catch(e)
 ['nome','obs'].forEach(id=>$(id).addEventListener('input',syncSend));
 document.querySelectorAll('input[name=pg]').forEach(r=>r.addEventListener('change',syncSend));
 $('send').addEventListener('click',e=>{if(!okName()){e.preventDefault();$('nomeerr').textContent='Digite seu nome para enviar o pedido.';$('nome').classList.add('bad');$('nome').focus()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lb').hidden)lbClose();else close()}});
+document.addEventListener('keydown',e=>{if(!$('lb').hidden&&gItems.length&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){stepG(e.key==='ArrowRight'?1:-1);return}if(e.key==='Escape'){if(!$('lb').hidden)lbClose();else close()}});
 $('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Olá! Vi o catálogo da Sua Praia e quero fazer um pedido.')}`;
 render();
 let F='';
