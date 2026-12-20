@@ -147,6 +147,23 @@ button.sz.sel{background:var(--navy);color:#fff;box-shadow:0 0 0 2px var(--card)
 .dots i.on{background:var(--navy)}
 .bs .sz{width:46px}
 .ghead{margin:6px 0 10px;font-size:22px;color:var(--chipink)}
+.bstack{position:relative;max-width:420px;margin:0 auto 14px}
+.bstack .zoom img{width:100%;height:auto;border-radius:16px;display:block;background:#fff}
+.bnum{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#2F3461;color:#fff;display:grid;place-items:center;font:700 14px "Barlow Semi Condensed",sans-serif;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.bnum.off{background:#9aa0b4}
+.bnum.off::after{content:"";position:absolute;inset:-2px;background:linear-gradient(45deg,transparent 46%,#C0392B 46%,#C0392B 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#C0392B 46%,#C0392B 54%,transparent 54%)}
+.bnum.sel{background:#1F9D55;transform:translate(-50%,-50%) scale(1.25)}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:0 0 12px}
+.cbtn{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:8px 10px;border-radius:14px;border:2px solid transparent;background:var(--card);color:var(--ink);font:15px/1.25 "Libre Caslon Text",Georgia,serif;cursor:pointer;position:relative}
+.cbtn b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 15px "Barlow Semi Condensed",sans-serif}
+.sw{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:linear-gradient(90deg,var(--c1) 0 60%,var(--c2) 60% 100%)}
+.cbtn.sel{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.cbtn:disabled{opacity:.55;cursor:default}
+.cbtn:disabled::after{content:"Esgotado";position:absolute;right:8px;top:6px;font:700 11px "Barlow Semi Condensed",sans-serif;color:#C0392B;text-transform:uppercase}
+.cbtn:disabled .sw{background:linear-gradient(45deg,transparent 45%,#C0392B 45%,#C0392B 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#C0392B 45%,#C0392B 55%,transparent 55%),linear-gradient(90deg,var(--c1) 0 60%,var(--c2) 60% 100%)}
+.bsadd{max-width:420px;margin:0 auto}
+.soon{background:var(--card);border-radius:16px;padding:16px;color:var(--sub);text-align:center}
+.soon a{color:#1F9D55;font-weight:700}
 .bsg{max-width:560px;margin:0 auto}
 .bsg .gtrack img{aspect-ratio:4/5}
 .gcount{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;background:rgba(10,10,18,.6);color:#fff;border-radius:999px;padding:4px 12px;font-size:15px}
@@ -167,6 +184,10 @@ button.sz.sel{background:var(--navy);color:#fff;box-shadow:0 0 0 2px var(--card)
 </div>
 <h3 class="ghead lbl">Fotos</h3>
 <div class="gal bsg"><div class="gtrack" id="bsgal"></div><button type="button" class="gnav p" id="bsp" aria-label="Foto anterior">‹</button><button type="button" class="gnav n" id="bsn" aria-label="Próxima foto">›</button><p class="gcount lbl" id="bsc" aria-live="polite">1 / 15</p></div>
+<h3 class="ghead lbl" id="bs-tam">Escolha seu tamanho</h3>
+<div class="filt bstabs" role="group" aria-label="Tamanho do boardshort" id="bstabs"></div>
+<div id="bspick"></div>
+
 </section>
 
 <section class="sec" id="comprar">
@@ -324,8 +345,9 @@ $('lbx').addEventListener('click',lbClose);$('lbp').addEventListener('click',e=>
 let tx=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(tx===null||!gItems.length)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)stepG(dx<0?1:-1)});$('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.id==='lbimg')lbClose()});
 document.querySelector('main').addEventListener('click',e=>{
   const gz=e.target.closest('#bsgal button.zoom');if(gz){gItems=[...$('bsgal').querySelectorAll('button.zoom')];gIdx=gItems.indexOf(gz);lastZoom=gz;showG();$('lb').hidden=false;document.body.style.overflow='hidden';$('lbx').focus();return}
+  const sz0=e.target.closest('.bstack button.zoom');if(sz0){lastZoom=sz0;$('lbimg').src=sz0.dataset.full;$('lbimg').alt=sz0.dataset.cap;$('lbcap').textContent=sz0.dataset.cap;$('lb').hidden=false;document.body.style.overflow='hidden';$('lbx').focus();return}
   const z=e.target.closest('button.zoom');if(z){const c=z.closest('.card');lastZoom=z;$('lbimg').src=z.dataset.full||('img/full/'+c.dataset.img+'.jpg');$('lbimg').alt=c.dataset.cat+' '+c.dataset.n.toLowerCase();$('lbcap').textContent=c.dataset.cat+' · '+c.dataset.n;$('lb').hidden=false;document.body.style.overflow='hidden';$('lbx').focus();return}
-  const sz=e.target.closest('button.sz'),add=e.target.closest('button.want');
+  const sz=e.target.closest('button.sz'),add=e.target.closest('.card button.want');
   if(sz){const c=sz.closest('.card');c.querySelectorAll('button.sz').forEach(b=>{b.classList.toggle('sel',b===sz);b.setAttribute('aria-pressed',b===sz)});
     c.dataset.s=sz.dataset.s;c.querySelector('.want').disabled=false;c.querySelector('.pick').textContent='Tamanho '+sz.dataset.s;}
   if(add&&!add.disabled){const c=add.closest('.card');const k=c.dataset.cat+'|'+c.dataset.n+'|'+c.dataset.s;
@@ -361,6 +383,35 @@ $('send').addEventListener('click',e=>{if(!okName()){e.preventDefault();$('nomee
 document.addEventListener('keydown',e=>{if(!$('lb').hidden&&gItems.length&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){stepG(e.key==='ArrowRight'?1:-1);return}if(e.key==='Escape'){if(!$('lb').hidden)lbClose();else close()}});
 $('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Olá! Vi o catálogo da Sua Praia e quero fazer um pedido.')}`;
 render();
+const BSC=[
+[1,'Grafite com cós azul-acinzentado','#5a5a5f','#4a5263'],[2,'Verde-escuro com cós bege','#33413b','#cfc5b6'],[3,'Preto com cós verde-militar','#17181c','#3b4a2c'],[4,'Preto com cós terracota','#17181c','#8a4a3c'],
+[5,'Petróleo com cós bege','#2f6b80','#cfc5b6'],[6,'Azul royal com cós cinza-claro','#2e4b85','#b5b6bb'],[7,'Cinza com cós bege','#6b6b70','#d6cdbf'],[8,'Azul com cós rosê','#4f86c6','#d4b2a5'],
+[9,'Grafite com cós preto','#3a3a40','#111114'],[10,'Azul-claro com cós marinho','#7ea6dc','#151a35'],[11,'Rosê com cós bege','#b97f6f','#d8c3b4'],[12,'Marinho com cós verde-água','#161d3b','#9fd6c6'],
+[13,'Verde-oliva com cós verde-escuro','#6c7660','#2f3f33'],[14,'Cáqui com cós marrom','#b9b3a4','#5a4e4a'],[15,'Preto com cós marrom','#141519','#5a4e4a'],[16,'Azul com cós verde-escuro','#3f74b5','#22302b']];
+// Estoque por tamanho: foto da pilha, posição de cada número na foto (% da largura/altura) e números esgotados
+const BST={
+'38':{foto:'t38',itens:[[1,22.4,6.5],[2,22.4,12.2],[3,22.4,17.8],[4,22.4,22.4],[5,22.4,27.1],[6,22.4,32.3],[7,22.4,38.2],[8,22.4,43.8],[9,22.4,49],[10,22.4,54.5],[11,22.4,59.9],[12,22.4,66.8],[13,22.4,72.9],[14,22.4,78.6],[15,22.4,84.2],[16,22.4,92]],esgotados:[]},
+'40':null,'42':null,'44':null,'46':null};
+let bsT='38',bsN=null;
+const bsRender=()=>{
+  $('bstabs').innerHTML=Object.keys(BST).map(t=>`<button type="button" class="fb${t===bsT?' on':''}" data-t="${t}" aria-pressed="${t===bsT}">${t}</button>`).join('');
+  const d=BST[bsT];
+  if(!d){$('bspick').innerHTML=`<p class="soon">As cores do tamanho ${bsT} chegam aqui em breve. Enquanto isso, <a href="https://wa.me/${WA}?text=${encodeURIComponent('Olá! Quais cores do boardshort vocês têm no tamanho '+bsT+'?')}">pergunte no WhatsApp</a>.</p>`;return}
+  const out=new Set(d.esgotados);
+  const nums=d.itens.map(([n,x,y])=>`<span class="bnum${out.has(n)?' off':''}${n===bsN?' sel':''}" style="left:${x}%;top:${y}%">${n}</span>`).join('');
+  const list=d.itens.map(([n])=>{const c=BSC.find(k=>k[0]===n);return `<button type="button" class="cbtn${n===bsN?' sel':''}" data-n="${n}" ${out.has(n)?'disabled':''} aria-pressed="${n===bsN}"><b>${n}</b><span class="sw" style="--c1:${c[2]};--c2:${c[3]}" aria-hidden="true"></span><span>${c[1]}</span></button>`}).join('');
+  const sel=bsN&&BSC.find(k=>k[0]===bsN);
+  $('bspick').innerHTML=`<div class="bstack"><button type="button" class="zoom" data-full="img/full/bs/${d.foto}.jpg" data-cap="Boardshort · cores do tamanho ${bsT}" aria-label="Ver as cores do tamanho ${bsT} em tela cheia"><img src="img/bs/${d.foto}.jpg" alt="Boardshorts dobrados, cores disponíveis no tamanho ${bsT}"></button>${nums}</div>
+  <p class="note">Toque na cor que você quer. Riscado = esgotado.</p><div class="clist">${list}</div>
+  <div class="bsadd"><p class="pick">${sel?'Tamanho '+bsT+' · cor nº '+sel[0]:'Escolha a cor'}</p><button type="button" class="want" id="bsaddbtn" ${sel?'':'disabled'}>Adicionar ao carrinho</button></div>`;
+};
+$('boardshort').addEventListener('click',e=>{
+  const t=e.target.closest('#bstabs .fb');if(t){bsT=t.dataset.t;bsN=null;bsRender();return}
+  const c=e.target.closest('.cbtn');if(c&&!c.disabled){bsN=+c.dataset.n;bsRender();return}
+  const a=e.target.closest('#bsaddbtn');if(a&&bsN){const c=BSC.find(k=>k[0]===bsN);const n=`Nº ${bsN} · ${c[1].toLowerCase()}`;const k='Boardshort|'+n+'|'+bsT;
+    const f=cart.find(i=>i.k===k);if(f)f.q++;else cart.push({k,cat:'Boardshort',n,img:'bs/'+BST[bsT].foto,s:bsT,q:1});save();render();toast(`Boardshort nº ${bsN} (${bsT}) no carrinho`);}
+});
+bsRender();
 let F='';
 const applyF=()=>{
   document.querySelectorAll('.filt .fb').forEach(b=>{const on=b.dataset.f===F;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
