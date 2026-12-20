@@ -113,14 +113,18 @@ button.sz.sel{background:var(--navy);color:#fff;box-shadow:0 0 0 2px var(--card)
 <div class="head"><h2>Sunga lisa</h2><span class="price lbl">R$ 32,00</span></div>
 <p class="desc">O clássico que nunca falha: 15 cores, do branco ao azul marinho. Escolha a cor do seu verão.</p>
 <p class="note">Tamanhos disponíveis embaixo de cada cor. Riscado com X = esgotado.</p>
+<div class="filt" role="group" aria-label="Filtrar sungas por tamanho"><span class="lbl">Filtrar por tamanho</span><button type="button" class="fb on" data-f="" aria-pressed="true">Todos</button><button type="button" class="fb" data-f="P" aria-pressed="false">P</button><button type="button" class="fb" data-f="M" aria-pressed="false">M</button><button type="button" class="fb" data-f="G" aria-pressed="false">G</button></div>
 <div class="grid sm" id="g-lisas"></div>
+<p class="none" id="none-g-lisas" hidden></p>
 </section>
 
 <section class="sec" id="sungas-textura">
 <div class="head"><h2>Sunga com textura</h2><span class="price lbl">R$ 32,00</span></div>
 <p class="desc">Tecido texturizado, que dá um toque diferente ao modelo clássico. 5 cores, dos tons terrosos ao branco.</p>
 <p class="note">Tamanhos disponíveis embaixo de cada cor. Riscado com X = esgotado.</p>
+<div class="filt" role="group" aria-label="Filtrar sungas por tamanho"><span class="lbl">Filtrar por tamanho</span><button type="button" class="fb on" data-f="" aria-pressed="true">Todos</button><button type="button" class="fb" data-f="P" aria-pressed="false">P</button><button type="button" class="fb" data-f="M" aria-pressed="false">M</button><button type="button" class="fb" data-f="G" aria-pressed="false">G</button></div>
 <div class="grid sm" id="g-textura"></div>
+<p class="none" id="none-g-textura" hidden></p>
 </section>
 
 <section class="sec" id="comprar">
@@ -199,6 +203,13 @@ footer{text-align:center;padding:36px 0 8px;color:var(--sub);font-size:20px}
 .lb img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain;border-radius:8px;touch-action:pinch-zoom}
 .lbcap{margin:0;color:#fff;font-size:20px;text-align:center}
 .lbx{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.filt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.filt .lbl{font-size:16px;color:var(--chipink);width:100%}
+.fb{min-width:48px;height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--navy);background:var(--card);color:var(--chipink);font:700 18px "Barlow Semi Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.fb.on{background:var(--navy);color:#fff}
+.fb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.card.hide{display:none}
+.none{margin:0 0 12px;color:var(--sub)}
 .empty{color:var(--sub);padding:20px 0;text-align:center}
 </style>
 <a class="bar wa" id="wa" href="https://wa.me/5585996980769"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Pedir no WhatsApp</a>
@@ -235,7 +246,7 @@ const X='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M12 7l16 18M28 7L1
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const $=id=>document.getElementById(id);
 const sizes=s=>'<div class="sizes lbl">'+['P','M','G'].map(t=>s.includes(t)?`<button type="button" class="sz" data-s="${t}" aria-pressed="false" aria-label="Tamanho ${t}">${t}</button>`:`<span class="sz off" aria-label="${t} esgotado">${t}${X}</span>`).join('')+'</div>';
-const card=(cat,[n,img,s,d],pos)=>{const out=!s;return `<article class="card${out?' out':''}" data-cat="${cat}" data-n="${n}" data-img="${img}">
+const card=(cat,[n,img,s,d],pos)=>{const out=!s;return `<article class="card${out?' out':''}" data-av="${s}" data-cat="${cat}" data-n="${n}" data-img="${img}">
 ${s.length===1?'<span class="last lbl">Últimas unidades</span>':''}<button type="button" class="zoom" aria-label="Ver foto de ${cat} ${n.toLowerCase()} em tela cheia"><img src="img/${img}.jpg" alt="${cat} ${n.toLowerCase()}" loading="lazy" style="object-position:50% ${pos}"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>
 <h3 class="lbl">${n}</h3>${d?`<p>${d}</p>`:''}${sizes(s)}
 <p class="pick">${out?'Esgotada':'Escolha o tamanho'}</p>
@@ -291,6 +302,15 @@ $('send').addEventListener('click',e=>{if(!okName()){e.preventDefault();$('nomee
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lb').hidden)lbClose();else close()}});
 $('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Olá! Vi o catálogo da Sua Praia e quero fazer um pedido.')}`;
 render();
+let F='';
+const applyF=()=>{
+  document.querySelectorAll('.filt .fb').forEach(b=>{const on=b.dataset.f===F;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  ['g-lisas','g-textura'].forEach(g=>{let shown=0;
+    $(g).querySelectorAll('.card').forEach(c=>{const ok=!F||c.dataset.av.includes(F);c.classList.toggle('hide',!ok);if(ok)shown++;
+      if(ok&&F){const b=c.querySelector(`button.sz[data-s="${F}"]`);if(b&&!b.classList.contains('sel'))b.click()}});
+    const n=$('none-'+g);n.hidden=shown>0;n.textContent=F?`Nenhuma cor disponível no tamanho ${F} nesta categoria no momento.`:'';});
+};
+document.querySelectorAll('.filt').forEach(f=>f.addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;F=b.dataset.f;applyF()}));
 }
 </script>
 </body>
