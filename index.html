@@ -147,6 +147,9 @@ button.sz.sel{background:var(--navy);color:#fff;box-shadow:0 0 0 2px var(--card)
 .dots i.on{background:var(--navy)}
 .bs .sz{width:46px}
 .ghead{margin:6px 0 10px;font-size:22px;color:var(--chipink)}
+.bsg{max-width:560px;margin:0 auto}
+.bsg .gtrack img{aspect-ratio:4/5}
+.gcount{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;background:rgba(10,10,18,.6);color:#fff;border-radius:999px;padding:4px 12px;font-size:15px}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .ggrid .zoom img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;background:var(--chip)}
 .ggrid .zi{width:28px;height:28px;right:6px;bottom:6px}.ggrid .zi svg{width:16px;height:16px}
@@ -163,7 +166,7 @@ button.sz.sel{background:var(--navy);color:#fff;box-shadow:0 0 0 2px var(--card)
 </ul>
 </div>
 <h3 class="ghead lbl">Fotos</h3>
-<div class="ggrid" id="bsgal"></div>
+<div class="gal bsg"><div class="gtrack" id="bsgal"></div><button type="button" class="gnav p" id="bsp" aria-label="Foto anterior">‹</button><button type="button" class="gnav n" id="bsn" aria-label="Próxima foto">›</button><p class="gcount lbl" id="bsc" aria-live="polite">1 / 15</p></div>
 </section>
 
 <section class="sec" id="comprar">
@@ -305,6 +308,7 @@ return `<article class="card${out?' out':''}" data-av="${s}" data-cat="Boardshor
 <button type="button" class="want" disabled>${out?'Esgotado':'Adicionar ao carrinho'}</button></article>`};
 const GAL=[['azul',1],['verde',1],['marinho',1],['azul',2],['verde',2],['marinho',2],['azul',3],['verde',3],['marinho',3],['azul',4],['verde',4],['marinho',4],['azul',5],['marinho',5],['azul',6]];
 $('bsgal').innerHTML=GAL.map(([f,i],x)=>`<button type="button" class="zoom" data-full="img/full/bs/${f}-${i}.jpg" data-cap="Boardshort · foto ${x+1} de ${GAL.length}" aria-label="Ver foto ${x+1} do boardshort em tela cheia"><img src="img/bs/${f}-${i}.jpg" alt="Boardshort, foto ${x+1}" loading="lazy" style="object-position:50% 60%"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>`).join('');
+{const t=$('bsgal'),n=GAL.length;const cur=()=>Math.round(t.scrollLeft/t.clientWidth);const go=k=>{const i=(cur()+k+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})};$('bsp').addEventListener('click',()=>go(-1));$('bsn').addEventListener('click',()=>go(1));t.addEventListener('scroll',()=>{$('bsc').textContent=(cur()+1)+' / '+n},{passive:true});}
 
 let cart=[];
 try{const nm=localStorage.getItem('sp-nome');if(nm)document.getElementById('nome').value=nm}catch(e){}
