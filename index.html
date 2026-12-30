@@ -313,9 +313,9 @@ const textura=[['Marrom','textura-marrom',''],['Terracota','textura-terracota','
 const X='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M12 7l16 18M28 7L12 25" stroke="#C0392B" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const $=id=>document.getElementById(id);
-const sizes=(s,L=['P','M','G'])=>'<div class="sizes lbl">'+L.map(t=>s.includes(t)?`<button type="button" class="sz" data-s="${t}" aria-pressed="false" aria-label="Tamanho ${t}">${t}</button>`:`<span class="sz off" aria-label="${t} esgotado">${t}${X}</span>`).join('')+'</div>';
-const card=(cat,[n,img,s,d],pos)=>{const out=!s;return `<article class="card${out?' out':''}" data-av="${s}" data-cat="${cat}" data-n="${n}" data-img="${img}">
-${s.length===1?'<span class="last lbl">Últimas unidades</span>':''}<button type="button" class="zoom" aria-label="Ver foto de ${cat} ${n.toLowerCase()} em tela cheia"><img src="img/${img}.jpg" alt="${cat} ${n.toLowerCase()}" loading="lazy" style="object-position:50% ${pos}"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>
+const sizes=(s,L=['P','M','G'])=>'<div class="sizes lbl">'+L.map(t=>s.toUpperCase().includes(t)?`<button type="button" class="sz" data-s="${t}" aria-pressed="false" aria-label="Tamanho ${t}">${t}</button>`:`<span class="sz off" aria-label="${t} esgotado">${t}${X}</span>`).join('')+'</div>';
+const card=(cat,[n,img,s,d],pos)=>{const out=!s;return `<article class="card${out?' out':''}" data-av="${s.toUpperCase()}" data-cat="${cat}" data-n="${n}" data-img="${img}">
+${/[a-z]/.test(s)?'<span class="last lbl">Últimas unidades</span>':''}<button type="button" class="zoom" aria-label="Ver foto de ${cat} ${n.toLowerCase()} em tela cheia"><img src="img/${img}.jpg" alt="${cat} ${n.toLowerCase()}" loading="lazy" style="object-position:50% ${pos}"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>
 <h3 class="lbl">${n}</h3>${d?`<p>${d}</p>`:''}${sizes(s)}
 <p class="pick">${out?'Esgotada':'Escolha o tamanho'}</p>
 <button type="button" class="want" disabled>${out?'Esgotada':'Adicionar ao carrinho'}</button></article>`};
